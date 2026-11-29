@@ -1,89 +1,106 @@
-<div class="perfil-publico-page">
+<div class="pp-page">
 
-    <app-sidebar></app-sidebar>
+    <!-- ===== CABEÇALHO: banner, avatar, nome e ações ===== -->
 
-    <main class="perfil-publico-content">
+    <section class="pp-cabecalho">
 
-        <div class="page-title">
+        <div class="pp-banner"></div>
 
-            <h1>Perfil Público</h1>
+        <div class="pp-topo">
 
-            <p>
-                Visualize como seu perfil aparece para outros usuários.
-            </p>
+            <div class="pp-avatar">
 
-        </div>
+                <img *ngIf="avatarUrl" [src]="avatarUrl" alt="Avatar">
 
-
-        <section class="perfil-publico-card">
-
-            <div class="perfil-avatar">
-
-                <img
-                    *ngIf="avatarUrl"
-                    [src]="avatarUrl"
-                    alt="Avatar"
-                    class="perfil-avatar-foto"
-                >
-
-                <span *ngIf="!avatarUrl">
-                    <i class="bi bi-person-fill"></i>
-                </span>
+                <span *ngIf="!avatarUrl">{{ inicial }}</span>
 
             </div>
 
+            <div class="pp-identidade">
 
-            <div class="perfil-info">
+                <h1>{{ nome || 'Usuário' }}</h1>
 
-                <h2>{{ nome || 'Usuário' }}</h2>
+                <div class="pp-tags">
 
-                <span>{{ arroba }}</span>
-
-                <p *ngIf="biografia">
-                    {{ biografia }}
-                </p>
-
-                <p *ngIf="!biografia && !carregando">
-                    Este usuário ainda não adicionou uma biografia.
-                </p>
-
-                <div class="perfil-links" *ngIf="listaLinks.length > 0">
-
-                    <span *ngFor="let link of listaLinks">
-                        {{ link }}
+                    <span class="pp-badge">
+                        <i class="bi bi-book"></i>
+                        {{ tipoBadge }}
                     </span>
 
                 </div>
 
-            </div>
-
-
-            <div class="perfil-estatisticas">
-
-                <div>
-                    <strong>{{ titulos }}</strong>
-                    <span>Títulos</span>
-                </div>
-
-                <div>
-                    <strong>{{ publicacoes }}</strong>
-                    <span>Publicações</span>
-                </div>
-
-                <div>
-                    <strong>{{ colecoes }}</strong>
-                    <span>Coleções</span>
-                </div>
-
-                <div>
-                    <strong>{{ grupos }}</strong>
-                    <span>Grupos</span>
-                </div>
+                <span class="pp-arroba">{{ arroba }}</span>
 
             </div>
 
-        </section>
+            <div class="pp-acoes">
 
-    </main>
+                <button type="button" class="pp-botao" (click)="editarPerfil()">
+                    <i class="bi bi-pencil"></i>
+                    Editar perfil
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="pp-seguir">
+
+            <span><strong>{{ seguidores }}</strong> seguidores</span>
+            <span><strong>{{ seguindo }}</strong> seguindo</span>
+
+        </div>
+
+        <p class="pp-bio" *ngIf="biografia">{{ biografia }}</p>
+
+        <p class="pp-bio pp-bio-vazia" *ngIf="!biografia && !carregando">
+            Este usuário ainda não escreveu uma biografia.
+        </p>
+
+        <div class="pp-links" *ngIf="listaLinks.length > 0">
+
+            <a *ngFor="let link of listaLinks">{{ link }}</a>
+
+        </div>
+
+    </section>
+
+
+    <!-- ===== ESTATÍSTICAS ===== -->
+
+    <section class="pp-estatisticas">
+
+        <div class="pp-coluna">
+
+            <h3>Leitura</h3>
+
+            <div class="pp-linha"><span>Títulos lidos</span><strong>{{ lidos }}</strong></div>
+            <div class="pp-linha"><span>Lendo agora</span><strong>{{ lendo }}</strong></div>
+            <div class="pp-linha"><span>Concluídos</span><strong>{{ concluidos }}</strong></div>
+            <div class="pp-linha"><span>Títulos marcados</span><strong>{{ titulos }}</strong></div>
+
+        </div>
+
+        <div class="pp-coluna">
+
+            <h3>Comunidade</h3>
+
+            <div class="pp-linha"><span>Seguidores</span><strong>{{ seguidores }}</strong></div>
+            <div class="pp-linha"><span>Seguindo</span><strong>{{ seguindo }}</strong></div>
+            <div class="pp-linha"><span>Coleções públicas</span><strong>{{ colecoes }}</strong></div>
+            <div class="pp-linha"><span>Grupos</span><strong>{{ grupos }}</strong></div>
+
+        </div>
+
+        <div class="pp-coluna">
+
+            <h3>Publicações</h3>
+
+            <div class="pp-linha"><span>Publicações</span><strong>{{ publicacoes }}</strong></div>
+            <div class="pp-linha"><span>Curtidas recebidas</span><strong>{{ curtidasRecebidas }}</strong></div>
+
+        </div>
+
+    </section>
 
 </div>
