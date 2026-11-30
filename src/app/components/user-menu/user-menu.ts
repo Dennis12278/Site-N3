@@ -83,6 +83,10 @@ export class UserMenuComponent implements OnInit {
     this.irPara('/titulos-seguidos');
   }
 
+  irParaUsuariosSeguidos(): void {
+    this.irPara('/usuarios-seguidos');
+  }
+
   irParaGruposSeguidos(): void {
     this.irPara('/grupos-seguidos');
   }
