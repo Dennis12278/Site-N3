@@ -503,4 +503,23 @@ export class VisualizarPublicacao implements OnInit, OnDestroy {
     this.router.navigate(['/']);
   }
 
+  /* =========================================
+     AUTOR
+  ========================================= */
+
+  get inicialAutor(): string {
+    return (this.publicacao?.autorNome || '?').charAt(0).toUpperCase();
+  }
+
+  abrirPerfilAutor(): void {
+
+    if (!this.publicacao?.idUsuario) {
+      return;
+    }
+
+    // o próprio autor logado vê a tela de perfil público dele mesmo
+    this.router.navigate(['/perfil', this.publicacao.idUsuario]);
+
+  }
+
 }

@@ -51,6 +51,30 @@
                     {{ publicacao.titulo }}
                 </h1>
 
+                <button
+                    type="button"
+                    class="autor"
+                    *ngIf="publicacao.autorNome"
+                    (click)="abrirPerfilAutor()"
+                    title="Ver perfil de {{ publicacao.autorNome }}"
+                >
+
+                    <span class="autor-avatar">
+                        <img
+                            *ngIf="publicacao.autorAvatar"
+                            [src]="publicacao.autorAvatar"
+                            [alt]="publicacao.autorNome"
+                        >
+                        <span *ngIf="!publicacao.autorAvatar">{{ inicialAutor }}</span>
+                    </span>
+
+                    <span class="autor-texto">
+                        <small>Autor</small>
+                        <strong>{{ publicacao.autorNome }}</strong>
+                    </span>
+
+                </button>
+
                 <div class="etiquetas">
 
                     <span class="etiqueta">

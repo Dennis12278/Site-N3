@@ -112,9 +112,7 @@ export class UsuariosSeguidos implements OnInit {
   }
 
   abrirPerfil(usuario: UsuarioSeguido): void {
-    // por enquanto, abre o perfil público do próprio usuário logado;
-    // o perfil de outros usuários será ligado em uma próxima etapa
-    this.router.navigate(['/perfil-publico']);
+    this.router.navigate(['/perfil', usuario.id]);
   }
 
   deixarDeSeguir(usuario: UsuarioSeguido): void {

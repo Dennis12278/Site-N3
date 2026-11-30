@@ -75,6 +75,10 @@ export class HeaderComponent implements OnInit {
     this.router.navigate(['/']);
   }
 
+  irParaBuscarUsuarios(): void {
+    this.router.navigate(['/buscar-usuarios']);
+  }
+
   irParaCalendario(): void {
     this.router.navigate(['/calendario']);
   }

@@ -240,6 +240,14 @@ export class ApiService {
     return this.http.get<any[]>(this.apiUrl + '/Seguidor/Seguindo?idUsuario=' + idUsuario);
   }
 
+  buscarUsuarios(nome: string) {
+    return this.http.get<any[]>(this.apiUrl + '/Usuario/Buscar?nome=' + encodeURIComponent(nome));
+  }
+
+  segueUsuario(idAlvo: number) {
+    return this.http.get<{ segue: boolean }>(this.apiUrl + '/Seguidor/Segue?idAlvo=' + idAlvo);
+  }
+
   seguirUsuario(idUsuario: number, idAlvo: number) {
     return this.http.post(this.apiUrl + '/Seguidor/Seguir?idUsuario=' + idUsuario + '&idAlvo=' + idAlvo, {});
   }

@@ -213,3 +213,50 @@
         padding-bottom: 0;
     }
 }
+
+/* botão Seguir / Seguindo */
+
+.pp-botao-seguir {
+    background: #5fd3ee;
+    border-color: #5fd3ee;
+    color: #10202a;
+    font-weight: 600;
+}
+
+.pp-botao-seguir:hover {
+    background: #5fd3ee;
+    filter: brightness(1.1);
+}
+
+.pp-botao-seguir.seguindo {
+    background: #272f35;
+    border-color: #3a454c;
+    color: #dfe6ea;
+    font-weight: 400;
+}
+
+.pp-botao-seguir.seguindo:hover {
+    background: #303941;
+    border-color: #e08a8a;
+    color: #e08a8a;
+}
+
+.pp-botao:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.pp-nao-encontrado {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 40px;
+    background: #272f34;
+    border: 1px solid #354148;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.pp-nao-encontrado h2 {
+    margin: 0 0 18px;
+    font-size: 20px;
+}

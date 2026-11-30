@@ -499,3 +499,65 @@
     opacity: 0.6;
     cursor: wait;
 }
+
+
+/* =========================================
+   AUTOR (nome clicável → perfil público)
+========================================= */
+
+.autor {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 14px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-family: inherit;
+    cursor: pointer;
+    text-align: left;
+}
+
+.autor-avatar {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #3d6b8d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.autor-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.autor-texto {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.autor-texto small {
+    color: #8195a2;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.autor-texto strong {
+    font-size: 14px;
+    color: #5fd3ee;
+}
+
+.autor:hover .autor-texto strong {
+    text-decoration: underline;
+}

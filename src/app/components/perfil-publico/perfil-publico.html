@@ -1,5 +1,18 @@
 <div class="pp-page">
 
+    <section class="pp-nao-encontrado" *ngIf="naoEncontrado">
+
+        <h2>Usuário não encontrado</h2>
+
+        <button type="button" class="pp-botao" (click)="buscarUsuarios()">
+            <i class="bi bi-search"></i>
+            Buscar usuários
+        </button>
+
+    </section>
+
+<ng-container *ngIf="!naoEncontrado">
+
     <!-- ===== CABEÇALHO: banner, avatar, nome e ações ===== -->
 
     <section class="pp-cabecalho">
@@ -35,9 +48,26 @@
 
             <div class="pp-acoes">
 
-                <button type="button" class="pp-botao" (click)="editarPerfil()">
+                <button
+                    type="button"
+                    class="pp-botao"
+                    *ngIf="ehMeuPerfil"
+                    (click)="editarPerfil()"
+                >
                     <i class="bi bi-pencil"></i>
                     Editar perfil
+                </button>
+
+                <button
+                    type="button"
+                    class="pp-botao pp-botao-seguir"
+                    *ngIf="!ehMeuPerfil && !carregando"
+                    [class.seguindo]="segue"
+                    [disabled]="salvandoSeguir"
+                    (click)="alternarSeguir()"
+                >
+                    <i class="bi" [ngClass]="segue ? 'bi-person-check-fill' : 'bi-person-plus'"></i>
+                    {{ segue ? 'Seguindo' : 'Seguir' }}
                 </button>
 
             </div>
@@ -53,7 +83,11 @@
 
         <p class="pp-bio" *ngIf="biografia">{{ biografia }}</p>
 
-        <p class="pp-bio pp-bio-vazia" *ngIf="!biografia && !carregando">
+        <p class="pp-bio pp-bio-vazia" *ngIf="privado">
+            Este perfil é privado.
+        </p>
+
+        <p class="pp-bio pp-bio-vazia" *ngIf="!biografia && !carregando && !privado">
             Este usuário ainda não escreveu uma biografia.
         </p>
 
@@ -68,7 +102,7 @@
 
     <!-- ===== ESTATÍSTICAS ===== -->
 
-    <section class="pp-estatisticas">
+    <section class="pp-estatisticas" *ngIf="!privado">
 
         <div class="pp-coluna">
 
@@ -102,5 +136,7 @@
         </div>
 
     </section>
+
+</ng-container>
 
 </div>

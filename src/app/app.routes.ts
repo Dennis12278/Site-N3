@@ -6,6 +6,7 @@ import { MinhasPublicacoes } from './components/minhas-publicacoes/minhas-public
 import { CriarPublicacao } from './components/criar-publicacao/criar-publicacao';
 import { TitulosSeguidos } from './components/titulos-seguidos/titulos-seguidos';
 import { PerfilPublico } from './components/perfil-publico/perfil-publico';
+import { BuscarUsuarios } from './components/buscar-usuarios/buscar-usuarios';
 import { UsuariosSeguidos } from './components/usuarios-seguidos/usuarios-seguidos';
 import { GruposSeguidos } from './components/grupos-seguidos/grupos-seguidos';
 import { HistoricoLeitura } from './components/historico-leitura/historico-leitura';
@@ -34,6 +35,10 @@ export const routes: Routes = [
       { path: 'meu-perfil', component: MeuPerfil },
 
       { path: 'perfil-publico', component: PerfilPublico },
+
+      { path: 'perfil/:id', component: PerfilPublico },
+
+      { path: 'buscar-usuarios', component: BuscarUsuarios },
 
       { path: 'criar-publicacao', component: CriarPublicacao },
 
