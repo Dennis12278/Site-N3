@@ -26,6 +26,14 @@ interface ColecaoHome {
   curtiu: boolean;
 }
 
+interface EventoHome {
+  id: number;
+  titulo: string;
+  inicio: Date;
+  fim: Date;
+  detalhes: string;
+}
+
 @Component({
   selector: 'app-home',
   standalone: true,
@@ -42,6 +50,9 @@ export class Home {
   documentosRanking: any[] = [];
 
   colecoesHome: ColecaoHome[] = [];
+
+  // próximos eventos do calendário (aparecem no card da Home)
+  eventosProximos: EventoHome[] = [];
 
   filtroColecao: 'todas' | 'minhas' | 'curtidas' = 'todas';
 
@@ -71,6 +82,7 @@ export class Home {
     this.carregarDocumentos();
     this.carregarHistorico();
     this.carregarColecoes();
+    this.carregarEventosCalendario();
   }
 
 
@@ -312,6 +324,81 @@ export class Home {
 
     this.filtroColecao = filtro;
     this.paginaColecoes = 0;
+
+  }
+
+
+  /* =========================================
+     EVENTOS DO CALENDÁRIO (próximos 3)
+  ========================================= */
+
+  carregarEventosCalendario(): void {
+
+    const usuario = SessaoService.usuario();
+
+    if (!usuario) {
+      return;
+    }
+
+    this.apiService.listarCalendario(usuario.id).subscribe({
+
+      next: itens => {
+
+        const agora = new Date().getTime();
+
+        this.eventosProximos = itens
+          .map(item => {
+
+            const inicio = new Date(item.data);
+
+            const fim = item.dataFim
+              ? new Date(item.dataFim)
+              : new Date(inicio.getTime() + 30 * 60000);
+
+            return {
+              id: item.id,
+              titulo: item.descricao,
+              inicio,
+              fim,
+              detalhes: item.detalhes ?? ''
+            };
+
+          })
+          .filter(evento => evento.fim.getTime() >= agora)
+          .sort((a, b) => a.inicio.getTime() - b.inicio.getTime())
+          .slice(0, 3);
+
+        this.changeDetectorRef.detectChanges();
+
+      },
+
+      error: erro => console.error('Erro ao buscar calendário:', erro)
+
+    });
+
+  }
+
+  dataEvento(data: Date): string {
+
+    const hoje = new Date();
+    const amanha = new Date();
+    amanha.setDate(hoje.getDate() + 1);
+
+    if (data.toDateString() === hoje.toDateString()) {
+      return 'Hoje';
+    }
+
+    if (data.toDateString() === amanha.toDateString()) {
+      return 'Amanhã';
+    }
+
+    return data.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' });
+
+  }
+
+  horaEvento(data: Date): string {
+
+    return data.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
 
   }
 

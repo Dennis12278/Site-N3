@@ -49,8 +49,18 @@
         <!-- MENU -->
         <i class="bi bi-list"></i>
 
-        <!-- NOTIFICAÇÕES -->
-        <i class="bi bi-bell"></i>
+        <!-- NOTIFICAÇÕES (abre um painel) -->
+        <div class="sino-wrapper">
+
+            <i
+                class="bi bi-bell"
+                title="Notificações"
+                (click)="toggleNotificacoes($event)"
+            ></i>
+
+            <span class="sino-contador" *ngIf="naoLidas > 0">{{ naoLidas }}</span>
+
+        </div>
 
 
         <!-- AVATAR -->
@@ -81,7 +91,54 @@
 
 
 <!-- =========================================
-     FUNDO PARA FECHAR O MENU
+     PAINEL DE NOTIFICAÇÕES
+========================================= -->
+
+<div
+    class="painel-fundo"
+    *ngIf="notificacoesAbertas"
+    (click)="fecharNotificacoes()"
+></div>
+
+<div
+    class="painel-notificacoes"
+    *ngIf="notificacoesAbertas"
+    (click)="$event.stopPropagation()"
+>
+
+    <div class="painel-notif-topo">
+        <strong>Notificações</strong>
+        <button type="button" class="painel-notif-fechar" (click)="fecharNotificacoes()">
+            <i class="bi bi-x-lg"></i>
+        </button>
+    </div>
+
+    <div class="painel-notif-lista">
+
+        <div
+            class="notif-item"
+            *ngFor="let n of notificacoes"
+            [class.lida]="n.status !== 'nao lida'"
+            (click)="marcarComoLida(n)"
+        >
+            <i class="bi bi-bell-fill"></i>
+            <div class="notif-texto">
+                <span>{{ n.mensagem }}</span>
+                <small>{{ tempo(n.dataUltimaAcao) }}</small>
+            </div>
+        </div>
+
+        <p class="notif-vazio" *ngIf="notificacoes.length === 0">
+            Nenhuma notificação por enquanto.
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================
+     FUNDO PARA FECHAR O MENU DO USUÁRIO
 ========================================= -->
 
 <div

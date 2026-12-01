@@ -23,34 +23,71 @@
 
         </div>
 
-        <div class="calendar-card" (click)="irParaCalendario()">
 
-            <div class="calendar-icon">
-                <i class="bi bi-calendar3"></i>
-            </div>
+        <!-- COM EVENTOS: mostra os próximos 3 -->
 
-            <div class="calendar-info">
+        <div class="calendar-card com-eventos" *ngIf="eventosProximos.length > 0; else semEventos">
 
-                <div class="calendar-text">
+            <div class="evento-lista">
 
-                    <h3>
-                        Seu calendário de estudos
-                    </h3>
+                <div class="evento-item" *ngFor="let evento of eventosProximos" (click)="irParaCalendario()">
 
-                    <p>
-                        Consulte suas atividades, horários e compromissos.
-                    </p>
+                    <div class="evento-data">
+                        <strong>{{ dataEvento(evento.inicio) }}</strong>
+                        <span>{{ horaEvento(evento.inicio) }} – {{ horaEvento(evento.fim) }}</span>
+                    </div>
+
+                    <div class="evento-texto">
+                        <h3>{{ evento.titulo }}</h3>
+                        <p *ngIf="evento.detalhes">{{ evento.detalhes }}</p>
+                    </div>
 
                 </div>
 
-                <button type="button" class="calendar-button" (click)="$event.stopPropagation(); irParaCalendario()">
-                    Abrir calendário
-                    <i class="bi bi-arrow-right"></i>
-                </button>
+            </div>
+
+            <button type="button" class="calendar-button" (click)="irParaCalendario()">
+                Abrir calendário
+                <i class="bi bi-arrow-right"></i>
+            </button>
+
+        </div>
+
+
+        <!-- SEM EVENTOS: mensagem padrão -->
+
+        <ng-template #semEventos>
+
+            <div class="calendar-card" (click)="irParaCalendario()">
+
+                <div class="calendar-icon">
+                    <i class="bi bi-calendar3"></i>
+                </div>
+
+                <div class="calendar-info">
+
+                    <div class="calendar-text">
+
+                        <h3>
+                            Seu calendário de estudos
+                        </h3>
+
+                        <p>
+                            Nenhum evento marcado. Crie um lembrete no calendário.
+                        </p>
+
+                    </div>
+
+                    <button type="button" class="calendar-button" (click)="$event.stopPropagation(); irParaCalendario()">
+                        Abrir calendário
+                        <i class="bi bi-arrow-right"></i>
+                    </button>
+
+                </div>
 
             </div>
 
-        </div>
+        </ng-template>
 
     </section>
 
@@ -218,7 +255,7 @@
                     <span class="ranking-position">
                         #{{ i + 1 }}
                     </span>
-                    
+
                     <img *ngIf="documento.capa" class="ranking-cover-img"
                         [src]="urlCapa(documento.capa)" [alt]="documento.titulo">
 
@@ -259,7 +296,7 @@
 
 
     <!-- =====================================================
-         MAIS SEGUIDORES - NOVOS QUADRINHOS
+         MAIS SEGUIDOS - NOVOS QUADRINHOS
     ====================================================== -->
 
     <section class="ranking-section">
@@ -271,7 +308,6 @@
                 <h2>
                     Mais seguidos
                 </h2>
-
 
             </div>
 
@@ -336,6 +372,7 @@
         <div class="content-grid" *ngIf="documentos.length > 0">
 
             <div class="content-card" *ngFor="let documento of documentos" (click)="abrirPublicacao(documento)">
+
                 <div class="content-cover">
 
                     <img *ngIf="documento.capa" [src]="urlCapa(documento.capa)" [alt]="documento.titulo">
@@ -417,6 +454,7 @@
     <!-- =====================================================
          COLEÇÕES DE USUÁRIOS
     ====================================================== -->
+
     <section class="colecoes-home-section">
 
         <button type="button" class="colecoes-ver-mais" (click)="irParaColecoes()">
@@ -543,3 +581,5 @@
         </div>
 
     </section>
+
+</div>

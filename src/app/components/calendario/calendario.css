@@ -1,6 +1,6 @@
 .cal-page {
     display: flex;
-    height: 100vh;
+    height: calc(100vh - 90px);
     background: #1b1b1b;
     color: #e6e6e6;
     font-family: 'Segoe UI', Arial, sans-serif;
@@ -527,4 +527,9 @@
 .mini-dia.feriado:not(.hoje) {
     color: #f5c97a;
     font-weight: 700;
+}
+
+.rotulo-hora:first-child {
+    transform: none;
+    padding-top: 2px;
 }

@@ -1192,6 +1192,122 @@
     font-size: 10px;
 }
 
+/* ===== EVENTO DO CALENDÁRIO NA HOME (visual) ===== */
+
+.calendar-card.com-eventos {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 20px;
+}
+
+.evento-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.evento-item {
+    display: grid;
+    grid-template-columns: 130px 1px 1fr;
+    align-items: center;
+    gap: 18px;
+    padding: 16px 20px;
+    background: #29343a;
+    border: 1px solid #34434b;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.evento-item:hover {
+    background: #2f3c43;
+    border-color: #3f545f;
+}
+
+/* coluna da data e do horário */
+
+.evento-data {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.evento-data strong {
+    color: #5fd3ee;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.evento-data span {
+    color: #8b9aa1;
+    font-size: 12px;
+    font-family: 'Courier New', monospace;
+    white-space: nowrap;
+}
+
+/* separador vertical entre data e texto */
+
+.evento-item::before {
+    content: '';
+    grid-column: 2;
+    grid-row: 1;
+    width: 1px;
+    height: 100%;
+    min-height: 34px;
+    background: #3d4b52;
+}
+
+/* texto do evento */
+
+.evento-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.evento-texto h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #eef2f4;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.evento-texto p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.45;
+    color: #8b9aa1;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* botão de abrir o calendário */
+
+.calendar-card.com-eventos .calendar-button {
+    align-self: stretch;
+    justify-content: center;
+    height: 46px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+@media (max-width: 640px) {
+    .evento-item {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .evento-item::before {
+        display: none;
+    }
+}
 
 /* =========================================================
    RESPONSIVIDADE
@@ -1303,4 +1419,64 @@
         grid-template-columns: 1fr;
     }
 
+}
+
+
+/* ===== EVENTOS DO CALENDÁRIO NA HOME ===== */
+
+.calendar-card.com-eventos {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+}
+
+.evento-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.evento-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 12px 14px;
+    background: #29343a;
+    border: 1px solid #34434b;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.evento-item:hover {
+    background: #2f3c43;
+}
+
+.evento-data {
+    min-width: 110px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.evento-data strong {
+    color: #5fd3ee;
+    font-size: 14px;
+}
+
+.evento-data span {
+    color: #8195a2;
+    font-size: 12px;
+}
+
+.evento-texto h3 {
+    margin: 0 0 4px;
+    font-size: 15px;
+    color: #e4e9ec;
+}
+
+.evento-texto p {
+    margin: 0;
+    font-size: 12px;
+    color: #8195a2;
 }
