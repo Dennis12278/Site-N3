@@ -421,7 +421,7 @@
 
         <!-- ENVIO DO ARQUIVO (só o dono) -->
 
-        <section class="envio-arquivo" *ngIf="!carregando && souDono">
+        <section class="envio-arquivo" *ngIf="!carregando && souDono && semArquivo">
 
             <h3>{{ semArquivo ? 'Enviar arquivo de leitura' : 'Trocar arquivo de leitura' }}</h3>
 

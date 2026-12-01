@@ -1,3 +1,4 @@
+
 .leitor-page {
     min-height: 100vh;
     background: #1b2226;
@@ -115,7 +116,7 @@
 .leitor-lateral {
     position: fixed;
     top: 50%;
-    left: calc(50% + 400px);
+    left: calc(50% + 456px);
     right: auto;
     transform: translateY(-50%);
     z-index: 25;
@@ -738,49 +739,19 @@
 }
 
 
-/* ===== MODO TXT: fundo da página inteira branco, letras pretas ===== */
+/* ===== MODO TXT: fundo da página com a cor normal do site, só a folha fica branca ===== */
 
 .leitor-page.modo-txt {
-    background: #ffffff;
-    color: #000000;
-}
-
-.leitor-page.modo-txt .leitor-topo {
-    background: #f3f5f6;
-    border-bottom: 1px solid #dde3e6;
-}
-
-.leitor-page.modo-txt .titulo-leitura,
-.leitor-page.modo-txt .contador-titulo,
-.leitor-page.modo-txt .contador-titulo b {
-    color: #111111;
-}
-
-.leitor-page.modo-txt .botao-voltar,
-.leitor-page.modo-txt .paginador,
-.leitor-page.modo-txt .leitor-lateral {
-    background: #ffffff;
-    border-color: #dde3e6;
-    color: #222222;
-}
-
-.leitor-page.modo-txt .leitor-lateral button,
-.leitor-page.modo-txt .paginador .seta {
-    color: #333333;
+    background: #1b2226;
+    color: #e4e9ec;
 }
 
 .leitor-page.modo-txt .area-texto {
     background: #ffffff;
-    box-shadow: none;
-    padding-top: 24px;
 }
 
 .leitor-page.modo-txt .texto-leitura {
     color: #000000;
-}
-
-.leitor-page.modo-txt .progresso-barra {
-    background: #e1e6e9;
 }
 
 
