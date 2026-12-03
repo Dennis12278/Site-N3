@@ -45,6 +45,13 @@ interface EventoHome {
 })
 export class Home {
 
+  // grupos seguidos (aparecem na seção Grupos)
+  gruposSeguidos: any[] = [];
+
+  // usuários com mais seguidores (seção Mais seguidos)
+  maisSeguidos: any[] = [];
+
+
   documentos: any[] = [];
 
   documentosRanking: any[] = [];
@@ -83,6 +90,8 @@ export class Home {
     this.carregarHistorico();
     this.carregarColecoes();
     this.carregarEventosCalendario();
+    this.carregarGrupos();
+    this.carregarMaisSeguidos();
   }
 
 
@@ -497,6 +506,50 @@ export class Home {
 
   }
 
+
+
+  carregarGrupos(): void {
+
+    const usuario = SessaoService.usuario();
+
+    if (!usuario) {
+      return;
+    }
+
+    this.apiService.listarGruposSeguidos(usuario.id).subscribe({
+      next: grupos => {
+        this.gruposSeguidos = grupos;
+        this.changeDetectorRef.detectChanges();
+      },
+      error: erro => console.error('Erro ao carregar grupos:', erro)
+    });
+
+  }
+
+  abrirGrupo(grupo: any): void {
+    this.router.navigate(['/grupo', grupo.idGrupo]);
+  }
+
+  carregarMaisSeguidos(): void {
+
+    this.apiService.listarMaisSeguidos(10).subscribe({
+      next: usuarios => {
+        this.maisSeguidos = usuarios;
+        this.changeDetectorRef.detectChanges();
+      },
+      error: erro => console.error('Erro ao carregar mais seguidos:', erro)
+    });
+
+  }
+
+  get maisSeguidosExibidos(): any[] {
+    const inicio = this.paginaSeguidores * 5;
+    return this.maisSeguidos.slice(inicio, inicio + 5);
+  }
+
+  inicialUsuario(nome: string): string {
+    return (nome || '?').charAt(0).toUpperCase();
+  }
 
   urlCapa(capa: string | null): string {
 
