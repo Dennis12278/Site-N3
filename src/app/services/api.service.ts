@@ -313,4 +313,31 @@ export class ApiService {
   deixarDeSeguirGrupo(id: number) {
     return this.http.delete(this.apiUrl + '/GrupoUsuario/' + id);
   }
+
+  // ===== CURTIR PUBLICAÇÃO =====
+
+  obterCurtidasDocumento(id: number) {
+    return this.http.get<any>(this.apiUrl + '/DocumentoCurtida/' + id);
+  }
+
+  curtirDocumento(id: number) {
+    return this.http.post<any>(this.apiUrl + '/DocumentoCurtida/' + id + '/Curtir', {});
+  }
+
+  // ===== MAIS SEGUIDOS =====
+
+  listarMaisSeguidos(limite: number) {
+    return this.http.get<any[]>(this.apiUrl + '/RankingUsuarios/MaisSeguidos?limite=' + limite);
+  }
+
+  // ===== CONVERSA DO GRUPO =====
+
+  listarMensagensGrupo(id: number) {
+    return this.http.get<any[]>(this.apiUrl + '/GrupoMensagem/' + id + '/Mensagens');
+  }
+
+  enviarMensagemGrupo(id: number, texto: string) {
+    return this.http.post(this.apiUrl + '/GrupoMensagem/' + id + '/Mensagens', { texto });
+  }
+
 }

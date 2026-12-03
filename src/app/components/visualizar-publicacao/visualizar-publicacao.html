@@ -146,6 +146,21 @@
                         {{ textoBotaoLer }}
                     </button>
 
+                    <!-- CURTIR -->
+
+                    <button
+                        type="button"
+                        class="botao-curtir"
+                        [class.curtido]="curtiu"
+                        (click)="alternarCurtida()"
+                        [disabled]="processandoCurtida"
+                        title="Curtir"
+                    >
+                        <i class="bi" [ngClass]="curtiu ? 'bi-heart-fill' : 'bi-heart'"></i>
+                        {{ curtiu ? 'Curtido' : 'Curtir' }}
+                        <span class="contador-curtidas">{{ totalCurtidas }}</span>
+                    </button>
+
 
                     <!-- SEGUIR (marcadores) -->
 

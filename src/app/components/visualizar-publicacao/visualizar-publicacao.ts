@@ -30,6 +30,12 @@ interface ColecaoOpcao {
 })
 export class VisualizarPublicacao implements OnInit, OnDestroy {
 
+  // curtidas da publicação
+  curtiu = false;
+  totalCurtidas = 0;
+  processandoCurtida = false;
+
+
   // ===== PROGRESSO DE LEITURA =====
 
   // maior porcentagem já alcançada nesta abertura da publicação
@@ -94,6 +100,8 @@ export class VisualizarPublicacao implements OnInit, OnDestroy {
       this.carregando = false;
       return;
     }
+
+    this.carregarCurtidas(id);
 
     this.apiService.obterDocumento(id).subscribe({
 
@@ -163,6 +171,43 @@ export class VisualizarPublicacao implements OnInit, OnDestroy {
   /* =========================================
      DESCRIÇÃO
   ========================================= */
+
+
+  carregarCurtidas(idDocumento: number): void {
+
+    this.apiService.obterCurtidasDocumento(idDocumento).subscribe({
+      next: resposta => {
+        this.curtiu = resposta.curtiu;
+        this.totalCurtidas = resposta.total;
+      },
+      error: erro => console.error('Erro ao carregar curtidas:', erro)
+    });
+
+  }
+
+  alternarCurtida(): void {
+
+    if (this.processandoCurtida) {
+      return;
+    }
+
+    const id = Number(this.route.snapshot.paramMap.get('id'));
+
+    this.processandoCurtida = true;
+
+    this.apiService.curtirDocumento(id).subscribe({
+      next: resposta => {
+        this.curtiu = resposta.curtiu;
+        this.totalCurtidas = resposta.total;
+        this.processandoCurtida = false;
+      },
+      error: erro => {
+        console.error('Erro ao curtir publicação:', erro);
+        this.processandoCurtida = false;
+      }
+    });
+
+  }
 
   get descricaoLonga(): boolean {
     return (this.publicacao?.conteudo ?? '').length > 280;

@@ -332,15 +332,32 @@
         </div>
 
 
-        <div class="ranking-empty">
+        <div class="ranking-lista" *ngIf="maisSeguidos.length > 0; else semMaisSeguidos">
 
-            <i class="bi bi-bookmark"></i>
+            <div class="ranking-item" *ngFor="let u of maisSeguidosExibidos; let i = index">
 
-            <span>
-                Nenhum título disponível ainda.
-            </span>
+                <span class="ranking-posicao">{{ paginaSeguidores * 5 + i + 1 }}</span>
+
+                <div class="ranking-avatar">
+                    <img *ngIf="u.avatar" [src]="u.avatar" alt="">
+                    <span *ngIf="!u.avatar">{{ inicialUsuario(u.nome) }}</span>
+                </div>
+
+                <div class="ranking-info">
+                    <strong>{{ u.nome }}</strong>
+                    <small>{{ u.seguidores }} {{ u.seguidores === 1 ? 'seguidor' : 'seguidores' }}</small>
+                </div>
+
+            </div>
 
         </div>
+
+        <ng-template #semMaisSeguidos>
+            <div class="ranking-empty">
+                <i class="bi bi-people"></i>
+                <span>Nenhum usuário com seguidores ainda.</span>
+            </div>
+        </ng-template>
 
     </section>
 
@@ -436,17 +453,29 @@
 
         </div>
 
-        <div class="empty-content">
+        <div class="grupos-lista" *ngIf="gruposSeguidos.length > 0; else semGrupos">
 
-            <div class="empty-icon">
-                <i class="bi bi-people"></i>
+            <div class="grupo-card" *ngFor="let g of gruposSeguidos" (click)="abrirGrupo(g)">
+
+                <div class="grupo-card-inicial">{{ inicialUsuario(g.nome) }}</div>
+
+                <div class="grupo-card-info">
+                    <strong>{{ g.nome }}</strong>
+                    <small>{{ g.descricao || 'Sem descrição' }}</small>
+                </div>
+
             </div>
 
-            <span>
-                Nenhum grupo disponível ainda.
-            </span>
-
         </div>
+
+        <ng-template #semGrupos>
+            <div class="empty-content">
+                <div class="empty-icon">
+                    <i class="bi bi-people"></i>
+                </div>
+                <span>Você ainda não segue nenhum grupo.</span>
+            </div>
+        </ng-template>
 
     </section>
 
