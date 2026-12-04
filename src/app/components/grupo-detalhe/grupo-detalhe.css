@@ -238,3 +238,123 @@
         font-size: 24px;
     }
 }
+
+/* ===== CONVERSA DO GRUPO ===== */
+
+.conversa {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    height: 460px;
+    background: #29343a;
+    border: 1px solid #34434b;
+    border-radius: 10px;
+    padding: 14px;
+    box-sizing: border-box;
+}
+
+.conversa-mensagens {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-right: 6px;
+}
+
+.mensagem {
+    max-width: 75%;
+    padding: 9px 12px;
+    background: #222b30;
+    border: 1px solid #34434b;
+    border-radius: 10px;
+    align-self: flex-start;
+}
+
+.mensagem.minha {
+    align-self: flex-end;
+    background: #2f4149;
+    border-color: #3f5a66;
+}
+
+.mensagem .autor {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: #5fd3ee;
+    margin-bottom: 3px;
+}
+
+.mensagem p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.45;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.mensagem small {
+    display: block;
+    margin-top: 4px;
+    font-size: 10px;
+    color: #7f8d93;
+}
+
+.conversa-vazia {
+    margin: auto;
+    color: #7f8d93;
+    font-size: 13px;
+}
+
+.conversa-enviar {
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+}
+
+.conversa-enviar textarea {
+    flex: 1;
+    min-height: 44px;
+    max-height: 120px;
+    resize: vertical;
+    background: #222b30;
+    border: 1px solid #3d4b52;
+    border-radius: 8px;
+    color: #e4e9ec;
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.conversa-enviar textarea:focus {
+    border-color: #5fd3ee;
+}
+
+.conversa-enviar button {
+    height: 44px;
+    padding: 0 18px;
+    background: #5fd3ee;
+    border: none;
+    border-radius: 8px;
+    color: #152126;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.conversa-enviar button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.conversa-aviso {
+    margin: 0;
+    padding: 14px;
+    text-align: center;
+    background: #29343a;
+    border: 1px dashed #3d4b52;
+    border-radius: 10px;
+    color: #8b9aa1;
+    font-size: 13px;
+}

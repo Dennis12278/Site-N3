@@ -561,3 +561,43 @@
 .autor:hover .autor-texto strong {
     text-decoration: underline;
 }
+
+/* ===== BOTÃO CURTIR ===== */
+
+.botao-curtir {
+    height: 42px;
+    padding: 0 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #272f35;
+    border: 1px solid #3a454c;
+    border-radius: 8px;
+    color: #dfe6ea;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.botao-curtir:hover {
+    background: #303941;
+}
+
+.botao-curtir.curtido {
+    color: #ff7a8a;
+    border-color: #6b3a42;
+}
+
+.botao-curtir:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.contador-curtidas {
+    min-width: 22px;
+    padding: 1px 8px;
+    border-radius: 10px;
+    background: #222b30;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+}

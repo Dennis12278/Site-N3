@@ -1,19 +1,20 @@
-import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ApiService } from '../../services/api.service';
 import { SessaoService } from '../../services/sessao.service';
 
-type Aba = 'titulos' | 'recentes' | 'membros';
+type Aba = 'titulos' | 'recentes' | 'conversa' | 'membros';
 
 @Component({
   selector: 'app-grupo-detalhe',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, FormsModule],
   templateUrl: './grupo-detalhe.html',
   styleUrl: './grupo-detalhe.css'
 })
-export class GrupoDetalhe implements OnInit {
+export class GrupoDetalhe implements OnInit, OnDestroy {
 
   id = 0;
 
@@ -26,6 +27,15 @@ export class GrupoDetalhe implements OnInit {
   abaAtiva: Aba = 'titulos';
 
   processando = false;
+
+  // conversa
+  mensagens: any[] = [];
+
+  novaMensagem = '';
+
+  enviandoMensagem = false;
+
+  private timerConversa: any = null;
 
   constructor(
     private route: ActivatedRoute,
@@ -46,6 +56,10 @@ export class GrupoDetalhe implements OnInit {
 
     this.carregar();
 
+  }
+
+  ngOnDestroy(): void {
+    this.pararConversa();
   }
 
   carregar(): void {
@@ -85,6 +99,20 @@ export class GrupoDetalhe implements OnInit {
     return total + (total === 1 ? ' título' : ' títulos');
   }
 
+  mudarAba(aba: Aba): void {
+
+    this.abaAtiva = aba;
+
+    if (aba === 'conversa') {
+      this.iniciarConversa();
+    } else {
+      this.pararConversa();
+    }
+
+  }
+
+  // ===== seguir / deixar de seguir =====
+
   alternarSeguir(): void {
 
     const usuario = SessaoService.usuario();
@@ -114,6 +142,78 @@ export class GrupoDetalhe implements OnInit {
 
     });
 
+  }
+
+  // ===== conversa =====
+
+  iniciarConversa(): void {
+
+    this.pararConversa();
+    this.carregarMensagens();
+
+    this.timerConversa = setInterval(() => this.carregarMensagens(), 5000);
+
+  }
+
+  pararConversa(): void {
+
+    if (this.timerConversa) {
+      clearInterval(this.timerConversa);
+      this.timerConversa = null;
+    }
+
+  }
+
+  carregarMensagens(): void {
+
+    this.apiService.listarMensagensGrupo(this.id).subscribe({
+
+      next: itens => {
+        this.mensagens = itens;
+        this.changeDetectorRef.detectChanges();
+      },
+
+      error: erro => console.error('Erro ao carregar mensagens:', erro)
+
+    });
+
+  }
+
+  enviarMensagem(): void {
+
+    const texto = this.novaMensagem.trim();
+
+    if (!texto || this.enviandoMensagem) {
+      return;
+    }
+
+    this.enviandoMensagem = true;
+
+    this.apiService.enviarMensagemGrupo(this.id, texto).subscribe({
+
+      next: () => {
+        this.novaMensagem = '';
+        this.enviandoMensagem = false;
+        this.carregarMensagens();
+      },
+
+      error: erro => {
+        console.error('Erro ao enviar mensagem:', erro);
+        this.enviandoMensagem = false;
+        alert('Não foi possível enviar a mensagem. Verifique se você segue o grupo.');
+      }
+
+    });
+
+  }
+
+  minhaMensagem(m: any): boolean {
+    const usuario = SessaoService.usuario();
+    return !!usuario && m.idUsuario === usuario.id;
+  }
+
+  horaMensagem(data: string): string {
+    return new Date(data).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
   }
 
   voltar(): void {

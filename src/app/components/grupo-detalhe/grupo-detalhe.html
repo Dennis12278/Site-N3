@@ -53,19 +53,23 @@
 
             </section>
 
-            <!-- ABAS -->
+            <!-- ABAS (4) -->
 
             <nav class="abas">
 
-                <button type="button" [class.ativa]="abaAtiva === 'titulos'" (click)="abaAtiva = 'titulos'">
+                <button type="button" [class.ativa]="abaAtiva === 'titulos'" (click)="mudarAba('titulos')">
                     Títulos
                 </button>
 
-                <button type="button" [class.ativa]="abaAtiva === 'recentes'" (click)="abaAtiva = 'recentes'">
-                    Lançamentos recentes
+                <button type="button" [class.ativa]="abaAtiva === 'recentes'" (click)="mudarAba('recentes')">
+                    Recentemente adicionados
                 </button>
 
-                <button type="button" [class.ativa]="abaAtiva === 'membros'" (click)="abaAtiva = 'membros'">
+                <button type="button" [class.ativa]="abaAtiva === 'conversa'" (click)="mudarAba('conversa')">
+                    Conversa
+                </button>
+
+                <button type="button" [class.ativa]="abaAtiva === 'membros'" (click)="mudarAba('membros')">
                     Membros
                 </button>
 
@@ -79,12 +83,61 @@
                 <p>Os títulos que forem compartilhados com este grupo aparecerão aqui.</p>
             </section>
 
-            <!-- LANÇAMENTOS RECENTES -->
+            <!-- RECENTEMENTE ADICIONADOS -->
 
             <section class="vazio" *ngIf="abaAtiva === 'recentes'">
                 <i class="bi bi-clock-history"></i>
-                <h2>Nenhum lançamento recente</h2>
-                <p>Quando um título for compartilhado, ele aparecerá nesta aba.</p>
+                <h2>Nenhum título recentemente adicionado</h2>
+                <p>Quando um título for adicionado ao grupo, ele aparecerá nesta aba.</p>
+            </section>
+
+            <!-- CONVERSA -->
+
+            <section *ngIf="abaAtiva === 'conversa'">
+
+                <div class="conversa" *ngIf="grupo.seguindo; else naoSegue">
+
+                    <div class="conversa-mensagens">
+
+                        <div
+                            class="mensagem"
+                            *ngFor="let m of mensagens"
+                            [class.minha]="minhaMensagem(m)"
+                        >
+                            <span class="autor">{{ m.nomeUsuario }}</span>
+                            <p>{{ m.texto }}</p>
+                            <small>{{ horaMensagem(m.dataEnvio) }}</small>
+                        </div>
+
+                        <p class="conversa-vazia" *ngIf="mensagens.length === 0">
+                            Nenhuma mensagem ainda. Comece a conversa!
+                        </p>
+
+                    </div>
+
+                    <div class="conversa-enviar">
+
+                        <textarea
+                            rows="2"
+                            placeholder="Escreva uma mensagem para o grupo..."
+                            [(ngModel)]="novaMensagem"
+                            (keydown.enter)="$event.preventDefault(); enviarMensagem()"
+                        ></textarea>
+
+                        <button type="button" [disabled]="enviandoMensagem || !novaMensagem.trim()" (click)="enviarMensagem()">
+                            Enviar
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <ng-template #naoSegue>
+                    <p class="conversa-aviso">
+                        Siga o grupo para ver e participar da conversa.
+                    </p>
+                </ng-template>
+
             </section>
 
             <!-- MEMBROS -->
