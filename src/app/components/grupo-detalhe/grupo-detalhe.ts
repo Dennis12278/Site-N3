@@ -200,7 +200,22 @@ export class GrupoDetalhe implements OnInit, OnDestroy {
       error: erro => {
         console.error('Erro ao enviar mensagem:', erro);
         this.enviandoMensagem = false;
-        alert('Não foi possível enviar a mensagem. Verifique se você segue o grupo.');
+
+        let motivo = 'Não foi possível enviar a mensagem.';
+
+        if (erro.status === 401) {
+          motivo = 'Sessão expirada. Saia e entre novamente no sistema.';
+        } else if (erro.status === 403) {
+          motivo = 'Siga o grupo para participar da conversa.';
+        } else if (erro.status === 404) {
+          motivo = 'A rota de mensagens não foi encontrada na API. Confira se o GrupoMensagemController está com o conteúdo completo.';
+        } else if (erro.status === 0) {
+          motivo = 'Não foi possível conectar à API. Confira se ela está rodando.';
+        } else if (erro.status) {
+          motivo = 'Erro ' + erro.status + ' ao enviar a mensagem.';
+        }
+
+        alert(motivo);
       }
 
     });

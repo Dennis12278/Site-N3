@@ -49,6 +49,9 @@ export class Leitor implements OnInit, OnDestroy {
 
   private progressoEnviado = 0;
 
+  // progresso já salvo no histórico (usado para retomar a leitura)
+  private progressoSalvo = 0;
+
   private timer: any = null;
 
   // barra do topo e lateral: some com um clique (simples ou duplo, nas configurações)
@@ -117,6 +120,7 @@ export class Leitor implements OnInit, OnDestroy {
     this.textoTxt = '';
     this.progresso = 0;
     this.progressoEnviado = 0;
+    this.progressoSalvo = 0;
     this.arquivoSelecionado = null;
 
     const colecao = this.route.snapshot.queryParamMap.get('colecao');
@@ -131,6 +135,7 @@ export class Leitor implements OnInit, OnDestroy {
     }
 
     this.carregarPublicacao();
+    this.carregarProgressoSalvo();
 
     window.scrollTo(0, 0);
 
@@ -253,6 +258,9 @@ export class Leitor implements OnInit, OnDestroy {
           arquivo.text().then(texto => {
             this.textoTxt = texto;
             this.changeDetectorRef.detectChanges();
+
+            // espera o texto aparecer na tela para rolar até a posição salva
+            setTimeout(() => this.restaurarPosicao(), 150);
           });
 
         }
@@ -269,6 +277,73 @@ export class Leitor implements OnInit, OnDestroy {
       }
 
     });
+
+  }
+
+  // ===== retomada da leitura =====
+
+  // busca o progresso salvo no histórico e guarda para retomar a leitura
+  private carregarProgressoSalvo(): void {
+
+    const usuario = SessaoService.usuario();
+    const idAtual = this.id;
+
+    if (!usuario || !idAtual) {
+      return;
+    }
+
+    this.apiService.listarHistorico(usuario.id).subscribe({
+
+      next: itens => {
+
+        // o título pode ter sido trocado enquanto a lista carregava
+        if (idAtual !== this.id) {
+          return;
+        }
+
+        const item = itens.find(h => h.idDocumento === idAtual);
+
+        if (!item) {
+          return;
+        }
+
+        const salvo = Number(item.progresso) || 0;
+
+        this.progressoSalvo = salvo;
+
+        if (salvo > this.progresso) {
+          this.progresso = salvo;
+        }
+
+        this.progressoEnviado = Math.max(this.progressoEnviado, salvo);
+        this.changeDetectorRef.detectChanges();
+
+        if (this.tipo === 'txt') {
+          this.restaurarPosicao();
+        }
+
+      },
+
+      error: erro => console.error('Erro ao carregar progresso:', erro)
+
+    });
+
+  }
+
+  // rola o TXT até a posição salva (em porcentagem do texto)
+  private restaurarPosicao(): void {
+
+    if (this.progressoSalvo <= 0 || this.progressoSalvo >= 100) {
+      return;
+    }
+
+    const total = document.documentElement.scrollHeight - window.innerHeight;
+
+    if (total <= 0) {
+      return;
+    }
+
+    window.scrollTo(0, Math.round(total * this.progressoSalvo / 100));
 
   }
 
